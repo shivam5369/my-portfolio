@@ -6,7 +6,7 @@ export function Footer() {
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/shivam5369', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com/in/shivam-saini', label: 'LinkedIn' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/shivam-saini-0b9396230/', label: 'LinkedIn' },
     { icon: Mail, href: 'mailto:shivamsaini76203@gmail.com', label: 'Email' },
     { icon: Phone, href: 'tel:+919226358063', label: 'Phone' },
   ];

@@ -51,7 +51,7 @@ export function Contact() {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/shivam-saini',
+      href: 'https://www.linkedin.com/in/shivam-saini-0b9396230/',
       color: 'hover:text-blue-400',
     },
     {

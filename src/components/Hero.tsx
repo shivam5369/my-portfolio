@@ -144,7 +144,7 @@ export function Hero() {
 
               <Button
                 type="button"
-                onClick={() => window.open('https://linkedin.com/in/shivam-saini', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://www.linkedin.com/in/shivam-saini-0b9396230/', '_blank', 'noopener,noreferrer')}
                 className="bg-[#0077b5] hover:bg-[#0077b5]/90 text-white px-6 py-6 rounded-xl shadow-lg shadow-[#0077b5]/30 group"
               >
                 <Linkedin className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
