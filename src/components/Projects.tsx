@@ -1,6 +1,6 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
-import { Github, Network, Cpu, MessageSquareText, BookOpen } from 'lucide-react';
+import { Github, Network, Cpu, MessageSquareText, BookOpen, Wallet, ExternalLink } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
@@ -10,6 +10,20 @@ export function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const projects = [
+    {
+      title: 'FinMax',
+      subtitle: 'AI-Powered Personal Finance & Budget Platform',
+      icon: Wallet,
+      highlights: [
+        'Built a full-stack personal finance web and mobile platform (React 18, TypeScript, Supabase, React Native) with real-time expense tracking, category budgets, bill reminders, and an interactive Loan/EMI calculator.',
+        'Engineered an explainable client-side Statistical AI Insights engine (IQR Tukey fence, Z-score anomaly detection, MoM trends, and priority scoring) plus an in-browser PDF/CSV bank statement parser with SHA-256 deduplication.',
+        'Implemented Split Kro group expense splitting with greedy debt simplification to minimize peer-to-peer settlements, deployed on Vercel with Supabase Auth and Google OAuth.',
+      ],
+      tech: ['React 18', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Statistical AI', 'pdf.js', 'React Native', 'Vercel'],
+      gradient: 'from-cyan-500 to-teal-500',
+      liveUrl: 'https://finmax-five.vercel.app/',
+      githubUrl: 'https://github.com/shivam5369/FinMax',
+    },
     {
       title: 'Graph RAG',
       subtitle: 'Real-Time Knowledge Graph QA System',
@@ -76,7 +90,7 @@ export function Projects() {
             Featured Projects
           </h2>
           <p className="text-xl text-foreground/70 max-w-3xl mx-auto">
-            Key engineering work across Knowledge Graphs, adaptive routing runtimes, RAG chatbots, and recommendation ML
+            Key engineering work across FinTech platforms, Knowledge Graphs, adaptive routing runtimes, RAG chatbots, and recommendation ML
           </p>
         </motion.div>
 
@@ -148,6 +162,34 @@ export function Projects() {
                       </Badge>
                     ))}
                   </div>
+
+                  {('liveUrl' in project || 'githubUrl' in project) && (
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      {'liveUrl' in project && project.liveUrl && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => window.open(project.liveUrl, '_blank', 'noopener,noreferrer')}
+                          className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg"
+                        >
+                          <ExternalLink className="mr-1.5 h-4 w-4" />
+                          Live Demo
+                        </Button>
+                      )}
+                      {'githubUrl' in project && project.githubUrl && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => window.open(project.githubUrl, '_blank', 'noopener,noreferrer')}
+                          className="border-primary/40 text-foreground hover:bg-primary/10 rounded-lg"
+                        >
+                          <Github className="mr-1.5 h-4 w-4" />
+                          Source Code
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <motion.div
