@@ -1,6 +1,6 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
-import { Github, Network, Cpu, MessageSquareText, BookOpen, Wallet, ExternalLink } from 'lucide-react';
+import { Github, Network, Cpu, MessageSquareText, BookOpen, Wallet } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
@@ -21,7 +21,6 @@ export function Projects() {
       ],
       tech: ['React 18', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Statistical AI', 'pdf.js', 'React Native', 'Vercel'],
       gradient: 'from-cyan-500 to-teal-500',
-      liveUrl: 'https://finmax-five.vercel.app/',
       githubUrl: 'https://github.com/shivam5369/FinMax',
     },
     {
@@ -163,31 +162,18 @@ export function Projects() {
                     ))}
                   </div>
 
-                  {('liveUrl' in project || 'githubUrl' in project) && (
+                  {'githubUrl' in project && project.githubUrl && (
                     <div className="flex flex-wrap gap-3 pt-2">
-                      {'liveUrl' in project && project.liveUrl && (
-                        <Button
-                          type="button"
-                          size="sm"
-                          onClick={() => window.open(project.liveUrl, '_blank', 'noopener,noreferrer')}
-                          className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg"
-                        >
-                          <ExternalLink className="mr-1.5 h-4 w-4" />
-                          Live Demo
-                        </Button>
-                      )}
-                      {'githubUrl' in project && project.githubUrl && (
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          onClick={() => window.open(project.githubUrl, '_blank', 'noopener,noreferrer')}
-                          className="border-primary/40 text-foreground hover:bg-primary/10 rounded-lg"
-                        >
-                          <Github className="mr-1.5 h-4 w-4" />
-                          Source Code
-                        </Button>
-                      )}
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => window.open(project.githubUrl, '_blank', 'noopener,noreferrer')}
+                        className="border-primary/40 text-foreground hover:bg-primary/10 rounded-lg"
+                      >
+                        <Github className="mr-1.5 h-4 w-4" />
+                        Source Code
+                      </Button>
                     </div>
                   )}
                 </div>
